@@ -1,43 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Workflow Portal</title>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <style>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f4f6f9;
+    }
+
+    #loginPage{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#40bd5f,#dfbb7e);
+    }
+
+    .login-container{
+      background:white;
+      padding:40px;
+      width:350px;
+      border-radius:12px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.2);
+      text-align:center;
+    }
+
+    .login-container h1{
+      margin-bottom:10px;
+      color:#1e293b;
+    }
+
+    .login-container p{
+      color:#64748b;
+      margin-bottom:20px;
+    }
+
+    .input-box{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      font-size:15px;
+    }
+
+    .login-btn{
+      width:100%;
+      padding:12px;
+      background:#2563eb;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .login-btn:hover{
+      background:#1d4ed8;
+    }
+
+    #root{
+      display:none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage">
+
+    <div class="login-container">
+
+      <h1>Task Portal</h1>
+
+      <p>Workflow & Status Management System</p>
+
+      <input
+        type="text"
+        id="username"
+        class="input-box"
+        placeholder="Username"
+      />
+
+      <input
+        type="password"
+        id="password"
+        class="input-box"
+        placeholder="Password"
+      />
+
+      <button class="login-btn" onclick="login()">
+        Login
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- REACT APP -->
+  <div id="root"></div>
+
+  <script>
+
+    function login(){
+
+      const username =
+        document.getElementById("username").value;
+
+      const password =
+        document.getElementById("password").value;
+
+      if(username === "dbms" && password === "dbms123"){
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("root").style.display = "block";
+
+      } else {
+
+        alert("Invalid Username or Password");
+
+      }
+    }
+
+  </script>
+
+</body>
+
 </html>
